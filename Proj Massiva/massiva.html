@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Massiva - Gerador de Tabela</title>
+    <link rel="stylesheet" href="massiva.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Preencha os Dados</h1>
+        
+        <!-- FORMULÁRIO -->
+        <form id="meuForm">
+            <input type="text" id="cidade" placeholder="Cidade" required><br>
+            <input type="text" id="armario" placeholder="Armário" required><br>
+            <input type="text" id="endArmario" placeholder="End. Armário" required><br>
+            <button type="submit">Gerar Tabela</button>
+        </form>
+
+        <!-- LOCAL ONDE A TABELA VAI APARECER -->
+        <div id="tabelaContainer"></div>
+    </div>
+
+    <script src="massiva.js"></script>
+</body>
+</html>

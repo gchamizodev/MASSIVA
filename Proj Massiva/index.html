@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Ocorrências</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: inline-block;
+            width: 150px;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-right: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button#limpar {
+            background-color: #f44336;
+        }
+        button:hover {
+            opacity: 0.8;
+        }
+        #tabelaContainer {
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulário de Ocorrências</h1>
+        
+        <form id="infoForm">
+            <div class="form-group">
+                <label for="cidade">Cidade:</label>
+                <input type="text" id="cidade" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="armario">Armário:</label>
+                <input type="text" id="armario" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="endArmario">Endereço Armário:</label>
+                <input type="text" id="endArmario" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="paresAfetados">Pares Afetados:</label>
+                <input type="text" id="paresAfetados" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="motivo">Motivo:</label>
+                <input type="text" id="motivo" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="endOcorrencia">End. Ocorrência:</label>
+                <input type="text" id="endOcorrencia" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tipoCabo">Tipo de Cabo:</label>
+                <input type="text" id="tipoCabo" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="dataHorario">Data/Horário:</label>
+                <input type="datetime-local" id="dataHorario" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="solicitante">Solicitante:</label>
+                <input type="text" id="solicitante" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="gestor">Gestor:</label>
+                <input type="text" id="gestor" required>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit">Gerar Relatório</button>
+                <button type="button" id="limpar">Limpar Formulário</button>
+            </div>
+        </form>
+        
+        <div id="tabelaContainer"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('infoForm');
+            const tabelaContainer = document.getElementById('tabelaContainer');
+            const limparBtn = document.getElementById('limpar');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Coletar valores dos campos
+                const cidade = document.getElementById('cidade').value;
+                const armario = document.getElementById('armario').value;
+                const endArmario = document.getElementById('endArmario').value;
+                const paresAfetados = document.getElementById('paresAfetados').value;
+                const motivo = document.getElementById('motivo').value;
+                const endOcorrencia = document.getElementById('endOcorrencia').value;
+                const tipoCabo = document.getElementById('tipoCabo').value;
+                const dataHorario = document.getElementById('dataHorario').value;
+                const solicitante = document.getElementById('solicitante').value;
+                const gestor = document.getElementById('gestor').value;
+                
+                // Formatando data/horário para exibição
+                const dataFormatada = dataHorario ? new Date(dataHorario).toLocaleString('pt-BR') : '';
+                
+                // Criar tabela com cabeçalho modificado
+                let tabelaHTML = `
+                    <h2>Relatório de Ocorrência</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="2">MASSIVA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cidade</td>
+                                <td>${cidade}</td>
+                            </tr>
+                            <tr>
+                                <td>Armário</td>
+                                <td>${armario}</td>
+                            </tr>
+                            <tr>
+                                <td>Endereço Armário</td>
+                                <td>${endArmario}</td>
+                            </tr>
+                            <tr>
+                                <td>Pares Afetados</td>
+                                <td>${paresAfetados}</td>
+                            </tr>
+                            <tr>
+                                <td>Motivo</td>
+                                <td>${motivo}</td>
+                            </tr>
+                            <tr>
+                                <td>End. Ocorrência</td>
+                                <td>${endOcorrencia}</td>
+                            </tr>
+                            <tr>
+                                <td>Tipo de Cabo</td>
+                                <td>${tipoCabo}</td>
+                            </tr>
+                            <tr>
+                                <td>Data/Horário</td>
+                                <td>${dataFormatada}</td>
+                            </tr>
+                            <tr>
+                                <td>Solicitante</td>
+                                <td>${solicitante}</td>
+                            </tr>
+                            <tr>
+                                <td>Gestor</td>
+                                <td>${gestor}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+                
+                // Exibir tabela
+                tabelaContainer.innerHTML = tabelaHTML;
+            });
+            
+            limparBtn.addEventListener('click', function() {
+                form.reset();
+                tabelaContainer.innerHTML = '';
+            });
+        });
+    </script>
+</body>
+</html>
